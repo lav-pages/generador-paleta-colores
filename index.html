@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Generador de paletas de colores desde imágenes" />
+  <title>Generador de Paleta de Colores</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <div id="accents" aria-hidden="true"></div>
+    <header class="hero">
+      <p class="badge">Imágenes y Multimedia</p>
+      <h1>Generador de paleta</h1>
+      <p class="lead">Extrae los colores dominantes y copia los HEX listos para diseñar.</p>
+    </header>
+
+    <section class="workspace layout">
+      <div class="panel card config-card panel-input">
+        <div class="section-header">
+          <h2>Upload & configuración</h2>
+          <p class="hint-text">Arrastra una imagen o selecciónala desde tu carpeta.</p>
+        </div>
+
+        <div class="field-group">
+          <span class="section-label">Selecciona imagen</span>
+          <div class="file-input-wrapper" id="file-wrapper">
+            <input type="file" id="image-input" accept="image/*" />
+            <label for="image-input" class="file-input-label">
+              <span id="file-name">Selecciona o arrastra</span>
+              <span id="file-size-text" class="file-size-text"></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <span class="section-label">Cantidad de colores</span>
+          <div class="slider-container">
+            <input type="range" id="color-count" min="4" max="20" value="8" />
+            <span class="quality-value" id="color-count-value">8 colores</span>
+          </div>
+          <p class="hint-text">Ajusta entre 4 y 20 tonos para obtener la paleta ideal.</p>
+        </div>
+
+        <div class="btn-group">
+          <button class="btn btn-primary btn-full" id="generate-btn">🎨 Generar paleta</button>
+          <button type="button" class="btn btn-secondary btn-full" id="clear-btn">🧹 Limpiar</button>
+        </div>
+      </div>
+
+      <div class="panel card output-card panel-output">
+        <div class="section-header">
+          <h2>Resultado</h2>
+          <p class="hint-text">Tus colores aparecen con código HEX y botón para copiar.</p>
+        </div>
+
+        <div class="preview-container">
+          <div id="preview-area" class="preview-area">
+            <div class="preview-placeholder">
+              <span class="placeholder-icon">🖼️</span>
+              <p>Tu imagen será visible aquí</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="palette-actions">
+          <button class="btn btn-secondary btn-full" id="export-btn" disabled>📁 Exportar paleta</button>
+          <span id="export-hint" class="hint-text subtle">Genera una paleta para habilitar la exportación.</span>
+        </div>
+
+        <div class="palette-groups">
+          <div class="palette-group">
+            <div class="group-header">
+              <h3>Colores dominantes</h3>
+            </div>
+            <div id="palette-list" class="palette-list palette-primary" aria-live="polite"></div>
+          </div>
+          <div class="palette-group">
+            <div class="group-header">
+              <h3>complementario</h3>
+            </div>
+            <div id="complementary-palette" class="palette-list palette-complementary" aria-live="polite"></div>
+          </div>
+        </div>
+
+        <div class="status-line">
+          <span id="status-msg" class="status-msg" aria-live="polite"></span>
+        </div>
+
+        <div class="saved-palettes-section">
+          <div class="section-header">
+            <h3>Paletas guardadas</h3>
+            <p class="hint-text">Haz clic para restaurar cualquiera de tus últimas paletas.</p>
+          </div>
+          <div id="saved-palettes" class="saved-palettes empty">
+            <p class="hint-text">Aún no hay paletas guardadas.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
